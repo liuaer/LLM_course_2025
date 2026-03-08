@@ -1,0 +1,208 @@
+Total Pages to extract: 20
+--- Page 1 ---
+一堂課搞懂
+Context Engineering
+的概念
+李宏毅
+
+--- End of Page ---
+--- Page 2 ---
+讓 AI Agent 成功運行的關鍵技術
+https://youtu.be/M2Yg1kwPpts?si=Dw3UvnKQTITxNdci
+
+--- End of Page ---
+--- Page 3 ---
+Context Engineering 
+語言
+模型
+輸入 
+(Prompt)
+𝑓
+𝑥
+𝑓𝑥
+下一個
+token
+不如預期?!
+?
+?
+假設語言模型沒問題 
+準備合適的輸入
+改變 𝑓 中的參數叫做「訓練」
+(Training) 或「學習」 (Learning)
+(第五講後才會提到)
+(就算有問題你也改不了) 
+(這是每個人都可以做的)
+
+--- End of Page ---
+--- Page 4 ---
+請注意在這堂課中
+沒有任何模型被訓練
+這堂課只訓練人類
+
+--- End of Page ---
+--- Page 5 ---
+Context Engineering vs Prompt Engineering 
+• 有甚麼不同？相同的概念，關注不同的重點 
+語言
+模型
+輸入 
+(Prompt)
+下一個
+token
+Prompt 
+Engineering 
+• 輸入格式
+• 神奇咒語
+
+--- End of Page ---
+--- Page 6 ---
+神奇咒語？
+• 讓語言模型回應越長越好
+• 模型：GPT-3
+回應長度
+台達電產學合作案產出
+直接叫模型答
+案越長越好
+“ways ways ways ways ways ways ways …….”
+正常回答
+神奇咒語
+咒語
+感謝尤展鴻同學、樊樺同學、鄭承櫸同學提供結果
+https://arxiv.org/abs/2206.03931
+
+--- End of Page ---
+--- Page 7 ---
+https://arxiv.org/abs/2205.11916
+https://arxiv.org/a
+bs/2211.01910
+https://arxiv.org/abs/2309.03409
+https://arxiv.org/abs/2
+307.11760
+https://arxiv.org/abs/2312.16171
+
+--- End of Page ---
+--- Page 8 ---
+神奇咒語？
+https://minimaxir.com/2024/02/chatgpt-tips-analysis/
+ChatGPT 最
+在意世界和平
+ChatGPT 最不在意
+自己的母親
+
+--- End of Page ---
+--- Page 9 ---
+神奇咒語？
+• 神奇咒語越來越不神奇 ……
+GPT 3.5 
+2023 年 6月
+的舊版本
+2024 年 2 月
+最新的版本 
+沒有神奇咒語
+72%
+85%
+“Let’s think step by step”
+88%
+89%
+模型應該要隨時使出全力，怎麼可以要求思考才思考 ……
+解數學
+應用題
+《生成式人工智慧導論 2024》
+https://youtu.be/A3Yx35KrSN0?si=vLfdNcQOhocAN1uc&t=1035
+
+--- End of Page ---
+--- Page 10 ---
+Context Engineering vs Prompt Engineering 
+• 有甚麼不同？相同的概念，關注不同的重點 
+語言
+模型
+輸入 
+(Prompt)
+下一個
+token
+Prompt 
+Engineering 
+• 輸入格式
+• 神奇咒語
+Context 
+Engineering 
+• 自動化管
+理 (使用語
+言模型)
+這裡先暫時把 Context 和 Prompt 畫上等號
+
+--- End of Page ---
+--- Page 11 ---
+Outline
+Context 裡面需要有什麼？
+為什麼AI Agent 時代，需要  Context Engineering 
+Context Engineering 的基本方法
+
+--- End of Page ---
+--- Page 12 ---
+Context 裡面需要有什麼？
+
+--- End of Page ---
+--- Page 13 ---
+User Prompt 
+User Prompt
+Example 
+任務說明
+“寫一封信跟老師說 meeting 要請假”
+詳細指引 (optional)
+“開頭先道歉，然後說明遲到理由 (因為身
+體不適)，最後說之後再找時間跟老師更新
+進度”
+額外條件
+“100 字以內”
+輸出風格
+“非常嚴肅”
+請注意：語言模型不會讀心術
+
+--- End of Page ---
+--- Page 14 ---
+User Prompt: 提供前提
+https://www.cinvoice.tw/
+
+--- End of Page ---
+--- Page 15 ---
+User Prompt:提供前提
+
+--- End of Page ---
+--- Page 16 ---
+User Prompt: 給範例
+
+--- End of Page ---
+--- Page 17 ---
+User Prompt: 給範例
+舉例說明
+
+--- End of Page ---
+--- Page 18 ---
+User Prompt: 給範例
+• GPT-3
+https://arxiv.org/abs
+/2005.14165
+In-context 
+“Learning”
+(模型參數並
+沒有被改變)
+
+--- End of Page ---
+--- Page 19 ---
+https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf
+Gemini 1.5 In-context Learning
+語言
+模型
+??????
+
+--- End of Page ---
+--- Page 20 ---
+https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf
+Gemini 1.5 In-context Learning
+“Almost all improvements stem from the book's parallel 
+examples rather than its grammatical explanations.”
+(滿分 6 分)
+https://arxiv.org/abs/2409.19151
+
+--- End of Page ---

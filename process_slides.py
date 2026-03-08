@@ -23,23 +23,31 @@ genai.configure(api_key=api_key)
 
 # Use gemini-1.5-flash for balance of speed, cost, and multimodal capabilities
 # If 1.5-flash is not available, try gemini-1.5-pro or gemini-1.0-pro-vision
-MODEL_NAME = 'gemini-1.5-flash' 
+MODEL_NAME = 'gemini-2.5-flash' 
 model = genai.GenerativeModel(MODEL_NAME)
 
 PROMPT = """
-你是一个专业的计算机科学课程助教。这是一张课程幻灯片。请你用**简体中文**完成以下任务：
+你是一位资深的人工智能研究员。这是一张关于生成式 AI (GenAI) 和大语言模型 (LLM) 的课程幻灯片。
+请用**简体中文**为具备大学学历的读者解析这张幻灯片，要求内容**深刻且简洁**。
 
-1.  **内容提取**：提取幻灯片中的主要文本内容，并将其整理成结构化的 Markdown 格式。不要遗漏关键信息。
-2.  **详细解读**：针对幻灯片的内容，提供一段详细的、通俗易懂的解释。
-    *   假设读者是一个刚刚入门该课程的新手，请确保讲解深刻且易于理解。
-    *   如果内容涉及公式、代码或算法，请分步骤解释其含义。
-    *   如果包含图表，请详细描述图表传达的信息。
-3.  **重点总结**：列出本页幻灯片的 1-3 个核心知识点。
+请完成以下任务：
+
+1.  **核心内容提取**：
+    *   提取幻灯片中的关键文本、公式和图表信息。
+    *   整理为结构化的 Markdown 格式。
+
+2.  **深度解析 (Focus on GenAI/LLM)**：
+    *   **重点关注**：与大模型、生成式 AI 相关的机制、算法原理、模型架构、训练策略或应用范式。
+    *   **忽略基础**：对于通用的计算机科学、数学或机器学习基础概念（如简单的矩阵运算、基础神经网络定义等），无需展开解释，除非它们在当前上下文中具有特殊的变体或含义。
+    *   **深刻洞察**：解释该页内容在 LLM 领域中的位置、意义或与其他技术的联系。如果涉及图表，请直接阐述其背后的技术原理或实验结论，避免表面描述。
+
+3.  **关键点总结**：
+    *   列出 1-3 个核心技术要点或结论。
 
 **输出要求**：
-*   **必须使用简体中文**。
-*   直接输出 Markdown 内容，不要包含多余的开头（如“好的”、“这是解析”）和结尾。
-*   格式清晰，使用粗体、列表等 Markdown 语法增强可读性。
+*   **语言**：简体中文。
+*   **风格**：专业、学术、干练。拒绝废话和过度通俗化。
+*   **格式**：直接输出 Markdown，无开场白或结束语。
 """
 
 def call_gemini_with_retry(img, max_retries=3):
@@ -106,7 +114,9 @@ def process_pdf(pdf_path, output_dir):
         return
 
     num_pages = len(doc)
-    logging.info(f"Total pages: {num_pages}")
+    # Limit to 20 pages by default
+    num_pages = min(num_pages, 20)
+    logging.info(f"Total pages: {len(doc)}. Processing first {num_pages} pages.")
         
     with open(md_file_path, 'w', encoding='utf-8') as md_file:
         md_file.write(f"# {pdf_name}\n\n")
@@ -149,9 +159,17 @@ def main():
 
     os.makedirs(output_dir, exist_ok=True)
     
-    # Get all PDF files
-    pdf_files = glob.glob(os.path.join(input_dir, "*.pdf"))
-    pdf_files.sort()
+    # Get specific PDF file
+    target_pdf = "第02讲：上下文工程 (Context Engineering) — AI Agent 背后的关键技术.pdf"
+    pdf_path = os.path.join(input_dir, target_pdf)
+    
+    if os.path.exists(pdf_path):
+        pdf_files = [pdf_path]
+    else:
+        logging.warning(f"Target PDF '{target_pdf}' not found in {input_dir}. Falling back to all PDFs.")
+        # Get all PDF files
+        pdf_files = glob.glob(os.path.join(input_dir, "*.pdf"))
+        pdf_files.sort()
     
     if not pdf_files:
         logging.warning("No PDF files found in Course_Slides/")
